@@ -1,15 +1,23 @@
 from typing import List
 
+"""
+给定两个整数 n 和 k,返回范围 [1, n] 中所有可能的 k 个数的组合。
+你可以按 任何顺序 返回答案。
+"""
+
 class Solution:
     def combine(self, n: int, k: int) -> List[List[int]]:
-        res = []
-        def backtrack(start, path):
+        nums = [i for i in range(1, n+1)]
+        result = []
+        def bactrack(path, start_index):
             if len(path) == k:
-                res.append(path.copy())
+                # 复制path，避免后续修改path
+                result.append(path[:])#path.copy()
                 return
-            for i in range(start, n+1):
+            for i in range(start_index, n):
                 path.append(i)
-                backtrack(i+1, path)
+                bactrack(path, i+1)
+                # 绝对要还原状态 
                 path.pop()
-        backtrack(1, [])
-        return res
+        bactrack([], 0)
+        return result
