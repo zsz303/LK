@@ -69,5 +69,6 @@ def climbStairs3(n: int) -> int:
         dp[i] = dp[i-1] + dp[i-2]
     return dp[n]
 
+
 x = climbStairs3(44)
 print(x)
