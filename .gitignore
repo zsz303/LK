@@ -218,3 +218,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+acl-recovery
+MNIST
+机械学习/heart+disease
+机械学习/data
